@@ -88,7 +88,8 @@ def compute_ahi(resp, hours_sleep=None, stage=None, fs=None):
         if hours_rem > 0:
             resp_rem = resp.copy()
             resp_rem[~sleep_rem] = 0
-            events_rem = np.sum(np.diff(np.isin(resp_rem, [1, 2, 3, 4]) == 1))
+            resp_rem_binary = np.isin(resp_rem, [1, 2, 3, 4]).astype(int)
+            events_rem = np.sum(np.diff(resp_rem_binary) == 1)
             ahi_rem = events_rem / hours_rem
         else:
             ahi_rem = np.nan
